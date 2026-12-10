@@ -11,13 +11,15 @@ Flask → interfaz web.
 **Dataset:** *Predict students' dropout and academic success* (repositorio de la UCI, número 697;
 4.424 estudiantes, 36 variables, sin valores faltantes).
 
-**Resultados** sobre 885 casos de prueba: exactitud **75,59 %**, F1 macro **0,7147**. La comparación
-honesta contra una regresión logística (mismo preprocesamiento) está en el informe: la red gana en
-equilibrio entre clases, no en exactitud.
+**Resultados** sobre 885 casos de prueba: exactitud **75,59 %**, F1 macro **0,7147**. Contra una
+regresión logística con el mismo preprocesamiento la red gana en equilibrio entre clases, no en
+exactitud (está en `modelo/metricas.json`).
 
 ## Cómo correrlo
 
-Requiere **Python 3.12** (TensorFlow todavía no publica wheels para 3.13/3.14).
+Requiere **Python 3.12** (TensorFlow todavía no publica wheels para 3.13/3.14). En VS Code, elegí ese
+intérprete con *Python: Select Interpreter*: si queda el 3.14, el `import tensorflow as tf` aparece
+marcado como error aunque el código esté bien.
 
 ```bat
 py -3.12 -m pip install -r backend/requerimientos.txt
@@ -39,13 +41,11 @@ py -3.12 entrenamiento.py
 ├── frontend/   index.html · styles.css · app.js (formulario y resultados)
 ├── backend/    app.py (API Flask) + modelo_ia.h5, preprocesador.joblib y codificador_target.joblib
 ├── modelo/     entrenamiento.py, dataset, métricas y los tres gráficos
-├── scripts/    generadores del informe PDF, la presentación y el guion de defensa
-├── demo/       guiones de la demostración y de la defensa
-└── informe_final.md
+├── iniciar.bat
+└── LEEME.md
 ```
 
-El detalle de instalación, de la API y del modelo está en [LEEME.md](LEEME.md); el documento técnico,
-en [informe_final.md](informe_final.md).
+El detalle de instalación, de la API y del modelo está en [LEEME.md](LEEME.md).
 
 ## API
 

@@ -28,18 +28,8 @@ Sistema_de_Riesgo_academico_IA_BASE_ANN/
 │   ├── styles.css
 │   ├── app.js
 │   └── logo-ina.png                # logo del instituto
-├── scripts/
-│   ├── generar_informe_pdf.py      # informe_final.md -> informe_final.pdf
-│   └── generar_presentacion.py     # demo/presentacion-defensa.pptx
-├── demo/
-│   ├── guion_demo.md               # 3 casos verificados + qué decir en la presentación
-│   ├── defensa-15min.md            # guion completo de la defensa (15 min + preguntas)
-│   ├── checklist-observaciones-profesor.md  # revisión contra la clase del 26/11
-│   ├── guion-por-diapositiva.docx  # una hoja: qué decir en cada paso
-│   └── presentacion-defensa.pptx   # diapositivas de la defensa (17)
 ├── iniciar.bat                     # levanta el backend y abre el navegador
-├── informe_final.md                # documento técnico (carátula + 7 páginas)
-├── informe_final.pdf
+├── README.md
 └── LEEME.md
 ```
 
@@ -162,19 +152,15 @@ pesos de clase balanceados.
 
 Resultados (885 casos de prueba): **accuracy 75,59 %**, **F1 macro 0,7147**,
 línea base de regresión logística 75,93 % / 0,6697. Por clase, la red gana en
-`Enrolled` (recall 0,64 vs 0,31) y la logística gana en `Dropout` (0,74 vs 0,68):
-el detalle y la lectura están en `informe_final.md` y en `modelo/metricas.json`.
+`Enrolled` (recall 0,64 vs 0,31) y la logística gana en `Dropout` (0,74 vs 0,68).
+El detalle está en `modelo/metricas.json` y en `modelo/matriz_confusion.png`.
 
-## Regenerar el informe y las diapositivas
+## Regenerar el modelo y las métricas
 
 ```bat
-py -3.12 scripts/generar_informe_pdf.py
-py scripts/generar_presentacion.py
+cd modelo
+py -3.12 entrenamiento.py
 ```
 
-## Defensa final (10/12/2026)
-
-`demo/defensa-15min.md` es el guion de lo que se dice, con tiempos por bloque; `demo/checklist-observaciones-profesor.md`
-revisa el proyecto contra lo que el profesor pidió en la clase del 26/11; `demo/presentacion-defensa.pptx`
-son las 14 diapositivas. La demo va con `iniciar.bat` y los tres casos de `demo/guion_demo.md`
-(verificados contra el modelo: 95,68 % / 88,18 % / 98,34 %).
+Semilla fija 42: reescribe `dataset.csv`, los tres gráficos, `metricas.json` y los
+artefactos de `backend/`.

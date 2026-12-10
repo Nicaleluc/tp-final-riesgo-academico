@@ -23,3 +23,8 @@ env/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Guiones de la defensa y documento técnico: son de uso personal, no van al repo
+demo/
+informe_final.md
+scripts/
