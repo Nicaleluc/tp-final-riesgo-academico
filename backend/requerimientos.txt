@@ -1,0 +1,16 @@
+# Dependencias del backend (API Flask + modelo Keras)
+#
+# Requiere Python 3.12: TensorFlow todavia no publica wheels para 3.13/3.14.
+# Version probada del sistema (2026-11-22, Windows, Python 3.12.10):
+#   py -3.12 -m pip install -r requerimientos.txt
+
+flask==3.1.3
+flask-cors
+tensorflow==2.21.0
+numpy
+
+# Para reentrenar el modelo (modelo/entrenamiento.py)
+pandas==3.1.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+joblib

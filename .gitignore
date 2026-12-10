@@ -1,0 +1,25 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Secretos
+.env
+.env.*
+
+# Documentos y presentaciones: se regeneran desde los .md
+*.pdf
+*.docx
+*.pptx
+~$*
+
+# Temporales del sistema
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f172a">
+    <title>Sistema de Riesgo Académico · Red Neuronal</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="logo-wrap">
+            <img src="./logo-ina.png" alt="Instituto Nuevos Aires" class="logo-ina">
+        </div>
+        <div>
+            <h1>Sistema Web Inteligente de Riesgo Académico</h1>
+            <p>Red neuronal (TensorFlow / Keras) + API Flask · Instituto Nuevos Aires
+                <span class="badge">ANN · 3 clases</span>
+            </p>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <form id="formulario" class="panel" autocomplete="off">
+
+            <section class="grupo">
+                <h2>Datos generales</h2>
+                <div class="campos">
+                    <label>Edad al inscribirse
+                        <input id="edad" type="number" min="17" max="70" step="1" value="24" required>
+                    </label>
+                    <label>Carrera (código)
+                        <select id="carrera">
+                            <option value="33">33</option>
+                            <option value="171">171</option>
+                            <option value="8014">8014</option>
+                            <option value="9003">9003</option>
+                            <option value="9070">9070</option>
+                            <option value="9085">9085</option>
+                            <option value="9119">9119</option>
+                            <option value="9130">9130</option>
+                            <option value="9147">9147</option>
+                            <option value="9238">9238</option>
+                            <option value="9254">9254</option>
+                            <option value="9500" selected>9500</option>
+                            <option value="9556">9556</option>
+                            <option value="9670">9670</option>
+                            <option value="9773">9773</option>
+                            <option value="9853">9853</option>
+                            <option value="9991">9991</option>
+                        </select>
+                    </label>
+                    <label>Nota de admisión (0-200)
+                        <input id="nota_admision" type="number" min="0" max="200" step="0.1" value="110" required>
+                    </label>
+                    <label>Nota de calificación previa (0-200)
+                        <input id="nota_previa" type="number" min="0" max="200" step="0.1" value="120" required>
+                    </label>
+                </div>
+                <p class="ayuda">La carrera es el código que trae el dataset original (UCI 697); no hay nombre público asociado.</p>
+            </section>
+
+            <section class="grupo">
+                <h2>Situación socioeconómica</h2>
+                <div class="campos">
+                    <label>Beca
+                        <select id="beca">
+                            <option value="0">No</option>
+                            <option value="1">Sí</option>
+                        </select>
+                    </label>
+                    <label>Deudor
+                        <select id="deudor">
+                            <option value="0">No</option>
+                            <option value="1">Sí</option>
+                        </select>
+                    </label>
+                    <label>Cuotas al día
+                        <select id="cuotas_al_dia">
+                            <option value="1">Sí</option>
+                            <option value="0">No</option>
+                        </select>
+                    </label>
+                </div>
+            </section>
+
+            <section class="grupo">
+                <h2>Primer semestre</h2>
+                <div class="campos">
+                    <label>Materias inscriptas
+                        <input id="sem1_inscriptas" type="number" min="0" max="30" step="1" value="6" required>
+                    </label>
+                    <label>Materias aprobadas
+                        <input id="sem1_aprobadas" type="number" min="0" max="30" step="1" value="1" required>
+                    </label>
+                    <label>Promedio (0-20)
+                        <input id="sem1_promedio" type="number" min="0" max="20" step="0.01" value="7.5" required>
+                    </label>
+                </div>
+            </section>
+
+            <section class="grupo">
+                <h2>Segundo semestre</h2>
+                <div class="campos">
+                    <label>Materias inscriptas
+                        <input id="sem2_inscriptas" type="number" min="0" max="30" step="1" value="6" required>
+                    </label>
+                    <label>Materias aprobadas
+                        <input id="sem2_aprobadas" type="number" min="0" max="30" step="1" value="0" required>
+                    </label>
+                    <label>Promedio (0-20)
+                        <input id="sem2_promedio" type="number" min="0" max="20" step="0.01" value="0" required>
+                    </label>
+                </div>
+            </section>
+
+            <div class="acciones">
+                <button type="submit" id="boton-predecir">Predecir riesgo</button>
+                <div class="ejemplos">
+                    <button type="button" class="secundario" data-ejemplo="riesgo">Ejemplo: riesgo alto</button>
+                    <button type="button" class="secundario" data-ejemplo="medio">Ejemplo: riesgo medio</button>
+                    <button type="button" class="secundario" data-ejemplo="favorable">Ejemplo: perfil favorable</button>
+                </div>
+            </div>
+
+            <p id="estado" class="estado" role="status"></p>
+        </form>
+
+        <aside id="resultado" class="panel resultado oculto" aria-live="polite">
+            <h2>Resultado del modelo</h2>
+            <p id="nivel" class="nivel">—</p>
+            <p id="confianza" class="confianza">—</p>
+
+            <div class="barras">
+                <div class="barra">
+                    <span class="etiqueta">Deserción (Dropout)</span>
+                    <div class="pista"><div class="relleno drop" id="barra-Dropout"></div></div>
+                    <span class="valor" id="valor-Dropout">—</span>
+                </div>
+                <div class="barra">
+                    <span class="etiqueta">En curso (Enrolled)</span>
+                    <div class="pista"><div class="relleno enr" id="barra-Enrolled"></div></div>
+                    <span class="valor" id="valor-Enrolled">—</span>
+                </div>
+                <div class="barra">
+                    <span class="etiqueta">Graduado (Graduate)</span>
+                    <div class="pista"><div class="relleno grad" id="barra-Graduate"></div></div>
+                    <span class="valor" id="valor-Graduate">—</span>
+                </div>
+            </div>
+
+            <p id="recomendacion" class="recomendacion"></p>
+        </aside>
+
+    </main>
+
+    <footer class="pie">
+        <p>Modelo: <strong>MLP 64-32</strong> con Dropout · 13 variables · 3 clases. La predicción estima probabilidades: la decisión de intervenir es humana.</p>
+    </footer>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>

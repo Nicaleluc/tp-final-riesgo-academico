@@ -1,0 +1,109 @@
+{
+  "accuracy": 0.7559,
+  "f1_macro": 0.7147,
+  "registros_totales": 4424,
+  "registros_entrenamiento": 3539,
+  "registros_prueba": 885,
+  "clases": [
+    "Dropout",
+    "Enrolled",
+    "Graduate"
+  ],
+  "distribucion_clases": {
+    "Graduate": 2209,
+    "Dropout": 1421,
+    "Enrolled": 794
+  },
+  "reporte_por_clase": {
+    "Dropout": {
+      "precision": 0.8533,
+      "recall": 0.6761,
+      "f1": 0.7544,
+      "support": 284
+    },
+    "Enrolled": {
+      "precision": 0.4679,
+      "recall": 0.6415,
+      "f1": 0.5411,
+      "support": 159
+    },
+    "Graduate": {
+      "precision": 0.8484,
+      "recall": 0.8484,
+      "f1": 0.8484,
+      "support": 442
+    }
+  },
+  "matriz_confusion": [
+    [
+      192,
+      59,
+      33
+    ],
+    [
+      23,
+      102,
+      34
+    ],
+    [
+      10,
+      57,
+      375
+    ]
+  ],
+  "linea_base_regresion_logistica": {
+    "accuracy": 0.7593,
+    "f1_macro": 0.6697,
+    "reporte_por_clase": {
+      "Dropout": {
+        "precision": 0.7815,
+        "recall": 0.743,
+        "f1": 0.7617
+      },
+      "Enrolled": {
+        "precision": 0.5208,
+        "recall": 0.3145,
+        "f1": 0.3922
+      },
+      "Graduate": {
+        "precision": 0.7919,
+        "recall": 0.9299,
+        "f1": 0.8554
+      }
+    },
+    "matriz_confusion": [
+      [
+        211,
+        29,
+        44
+      ],
+      [
+        45,
+        50,
+        64
+      ],
+      [
+        14,
+        17,
+        411
+      ]
+    ]
+  },
+  "arquitectura": {
+    "entrada": 29,
+    "capas_ocultas": [
+      64,
+      32
+    ],
+    "dropout": 0.2,
+    "salida": 3,
+    "optimizador": "adam",
+    "loss": "sparse_categorical_crossentropy"
+  },
+  "epocas_entrenadas": 30,
+  "valores_faltantes": 0,
+  "semilla": 42,
+  "version_tensorflow": "2.21.0",
+  "version_sklearn": "1.9.1",
+  "version_pandas": "3.1.1"
+}
